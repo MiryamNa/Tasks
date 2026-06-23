@@ -1,0 +1,25 @@
+<div class="tasks-page" *ngIf="((tasksList$ | async) ?? []) | filterStatus:selectedStatus as tasksList">
+  <section class="tasks-toolbar">
+    <label class="status-filter">
+      <select name="kind" [(ngModel)]="selectedStatus">
+        <option [ngValue]="theStatusEnum.all">{{ theStatusEnum.all | hebrewStatus }}</option>
+        <option [ngValue]="theStatusEnum.pending">{{ theStatusEnum.pending | hebrewStatus }}</option>
+        <option [ngValue]="theStatusEnum.process">{{ theStatusEnum.process | hebrewStatus }}</option>
+        <option [ngValue]="theStatusEnum.completed">{{ theStatusEnum.completed | hebrewStatus }}</option>
+        <option [ngValue]="theStatusEnum.cancel">{{ theStatusEnum.cancel | hebrewStatus }}</option>
+      </select>
+    </label>
+
+    <div class="action-buttons">
+      <button type="button" class="secondary" (click)="changeState()">
+        {{ viewState===theStateEnum.Table ? 'לוח משימות' : 'טבלה' }}
+      </button>
+      <button type="button" class="primary" (click)="addTask()">הוסף משימה</button>
+    </div>
+  </section>
+
+  <section class="tasks-view">
+    <app-tasks-dashboard *ngIf="viewState===theStateEnum.DashBoard" [tasksList]="tasksList"></app-tasks-dashboard>
+    <app-tasks-table *ngIf="viewState===theStateEnum.Table" [tasksList]="tasksList"></app-tasks-table>
+  </section>
+</div>

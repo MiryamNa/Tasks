@@ -1,0 +1,18 @@
+<div *ngIf="task" class="task-card" appHoverHighLight>
+  <div class="task-card__header">
+    <div class="task-id">#{{ task.taskId }}</div>
+    <div class="task-icon">
+      <mat-icon>{{ task.status | statusIcon }}</mat-icon>
+    </div>
+  </div>
+
+  <div class="task-card__body">
+    <div class="task-name">{{ task.name }}</div>
+    <div class="task-status">סטטוס: {{ task.status | hebrewStatus }}</div>
+    <div class="task-price">{{ task.price | currency: 'ILS' : 'symbol' : '1.0-0' }}</div>
+  </div>
+
+  <div class="task-card__footer">
+    <ng-content select="[end]"></ng-content>
+  </div>
+</div>

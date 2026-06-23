@@ -1,0 +1,41 @@
+<div class="table-shell">
+  <div class="table-heading">
+    <div>
+      <p class="eyebrow">טבלת משימות</p>
+      <h2>כל המשימות</h2>
+    </div>
+    <span class="task-count">{{ tasksList.length }} פריטים</span>
+  </div>
+
+  <div class="table-wrapper" *ngIf="tasksList.length > 0; else emptyTable">
+    <mat-table [dataSource]="tasksList" class="tasks-table mat-elevation-z2">
+      <ng-container *ngFor="let column of columns" [matColumnDef]="column">
+        <mat-header-cell *matHeaderCellDef>
+          <span>{{ column }}</span>
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <ng-container *ngIf="column === 'status'; else nonStatus">
+            <span>{{ element[column] | hebrewStatus }}</span>
+          </ng-container>
+          <ng-template #nonStatus>
+            <ng-container *ngIf="column === 'price'; else defaultValue">
+              <span>{{ element[column] | currency: 'ILS' : 'symbol' : '1.0-0' }}</span>
+            </ng-container>
+            <ng-template #defaultValue>
+              <span>{{ element[column] }}</span>
+            </ng-template>
+          </ng-template>
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="columns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: columns;" appHoverHighLight [color]="'red'"></mat-row>
+    </mat-table>
+  </div>
+
+  <ng-template #emptyTable>
+    <div class="empty-table-state">
+      <p>אין משימות להצגה בטבלה.</p>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,61 @@
+<header class="hero">
+  <div class="hero-content">
+
+    <h1 class="title">
+      Hello, I'm Miri
+    </h1>
+
+    <p class="subtitle">
+      Full Stack Developer specializing in modern web applications,
+      scalable systems and clean user experiences.
+    </p>
+
+    <div class="buttons">
+      <button class="action-btn secondary" (click)="click()">
+        My Skills
+      </button>
+
+      <button class="action-btn secondary" (click)="click2()">
+        Contact Information
+      </button>
+
+      <button class="action-btn project-btn" (click)="gotoTasks()">
+        View Project
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<section class="about-section">
+  <div class="card content-card">
+
+    <h2>About Me</h2>
+
+    <p class="about-text">
+      I am a Full Stack Developer passionate about building modern,
+      responsive and user-friendly applications.
+      I enjoy solving complex problems, learning new technologies,
+      and creating high-quality software solutions.
+    </p>
+
+    <p class="about-text">
+      My experience includes frontend and backend development using
+      Angular, React, TypeScript, JavaScript, Node.js, Java and C++.
+    </p>
+
+    <div class="info-box" *ngIf="HomeData.text">
+      {{ HomeData.text }}
+    </div>
+
+    <div class="info-box contact" *ngIf="HomeData.phone">
+      📞 {{ HomeData.phone }}
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>Thank you for visiting my portfolio</p>
+  <p>Full Stack Developer • Angular • React • Node.js</p>
+</footer>

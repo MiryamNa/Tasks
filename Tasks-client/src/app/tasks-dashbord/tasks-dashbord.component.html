@@ -1,0 +1,35 @@
+<section class="dashboard-shell">
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">לוח משימות</p>
+      <h2>סקירת משימות</h2>
+      <p class="subtitle">כאן תוכל לראות את כל המשימות שנבחרו לפי סטטוס ולבחור בין תצוגת כרטיסים ללוח.</p>
+    </div>
+
+    <div class="metrics">
+      <span class="metric-pill">סה"כ משימות: {{ tasksList.length }}</span>
+      <span class="metric-pill">משימות פעילות: {{ tasksList.length }}</span>
+    </div>
+  </header>
+
+  <div *ngIf="tasksList.length === 0" class="empty-state">
+    <p>אין משימות להצגה כרגע.</p>
+  </div>
+
+  <div class="cards-grid" *ngIf="tasksList.length > 0">
+    <ng-container *ngFor="let oneT of tasksList">
+      <app-task [task]="oneT">
+        <div end class="status-chip" [ngClass]="{
+              completed: oneT.status === theStatusEnum.completed,
+              canceled: oneT.status === theStatusEnum.cancel,
+              processing: oneT.status === theStatusEnum.process,
+              pending: oneT.status === theStatusEnum.pending
+            }">
+          {{ oneT.status | hebrewStatus }}
+        </div>
+      </app-task>
+    </ng-container>
+  </div>
+</section>
+
+

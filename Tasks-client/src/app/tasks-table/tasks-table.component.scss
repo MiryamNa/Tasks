@@ -1,0 +1,107 @@
+:host {
+  display: block;
+  width: 100%;
+  direction: rtl;
+}
+
+.table-shell {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.table-heading .eyebrow {
+  display: none;
+}
+
+.table-heading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #111827;
+}
+
+.task-count {
+  color: #475569;
+  font-weight: 700;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 20px;
+}
+
+.tasks-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 680px;
+}
+
+.mat-header-row {
+  background: #eef2ff;
+}
+
+.mat-header-cell,
+.mat-cell {
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  text-align: right;
+}
+
+.mat-header-cell {
+  font-weight: 700;
+  color: #111827;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.mat-cell {
+  color: #334155;
+  font-size: 0.98rem;
+}
+
+.mat-row {
+  transition: background-color 0.2s ease;
+}
+
+.mat-row:hover {
+  background: rgba(67, 56, 202, 0.07);
+}
+
+.mat-row:nth-child(even) .mat-cell {
+  background: rgba(226, 232, 255, 0.28);
+}
+
+.mat-row:last-child .mat-cell {
+  border-bottom: none;
+}
+
+.empty-table-state {
+  padding: 24px;
+  border-radius: 20px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  text-align: center;
+  color: #475569;
+}
+
+@media (max-width: 780px) {
+  .table-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tasks-table {
+    min-width: 100%;
+  }
+}
